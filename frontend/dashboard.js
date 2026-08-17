@@ -50,10 +50,7 @@ function renderLiveEvents(events) {
   list.innerHTML = '';
   events.forEach(e => {
     const li = document.createElement('li');
-    li.textContent =hones", "keyboard", "monitor", "mouse"]
-
-def generate_event():
-    event_type
+    li.textContent = `${e.event_type.toUpperCase()} | ${e.product} | $${e.price} | ${e.country}`;
     list.appendChild(li);
   });
 }
@@ -63,10 +60,7 @@ function renderOrdersTable(orders) {
   tbody.innerHTML = '';
   orders.forEach(o => {
     const tr = document.createElement('tr');
-    tr.innerHTML =per:7.5.0
-    container_name: zookeeper
-    environment:
-      ZOOKEEPER_CLIEN
+    tr.innerHTML =`<td>${o.product}</td><td>${o.total_orders}</td><td>${o.total_amount}</td>`;
     tbody.appendChild(tr);
   });
 }

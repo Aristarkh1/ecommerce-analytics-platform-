@@ -31,6 +31,7 @@ python producer.py
 cd backend
 npm install
 npm start
+
 Открыть дашборд:
 frontend/index.html — открыть в браузере напрямую
 Airflow UI:
@@ -41,6 +42,7 @@ http://localhost:8080
 docker exec -it ch_server clickhouse-client --user default --password ch_secret_2026 --database analytics
 SELECT * FROM user_events ORDER BY event_time DESC LIMIT 10;
 SELECT * FROM hourly_sales_agg LIMIT 10;
+
 Структура проекта
 producer/ — генератор событий, шлёт в Kafka
 clickhouse/ — SQL-схемы (Kafka Engine, Materialized Views)
@@ -49,6 +51,7 @@ airflow/dags/ — батч-пайплайн Postgres → ClickHouse
 backend/ — Node.js REST API поверх ClickHouse
 frontend/ — JS дашборд (Chart.js, живое обновление)
 tests/ — юнит-тесты на producer
+
 Тесты
 pip install -r requirements-dev.txt
 pytest tests/
